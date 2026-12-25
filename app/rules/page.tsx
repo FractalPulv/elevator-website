@@ -6,7 +6,7 @@ import { DeckProvider } from "@/app/components/Deck";
 import { RoundDemo } from "@/app/components/RoundDemo";
 
 export const metadata: Metadata = {
-  title: "How to play — Elevator Scoreboard",
+  title: "How to play | Elevator Scoreboard",
   description:
     "The rules of Elevator, the trick-taking card game: call exactly how many tricks you'll win, then make it true.",
 };
@@ -126,8 +126,7 @@ export default function Rules() {
                 id={`rules-${s.title.toLowerCase().replace(/\s+/g, "-")}`}
                 className="scroll-mt-10"
               >
-                <p className="eyebrow">{String(i + 1).padStart(2, "0")}</p>
-                <h2 className="display mt-3 text-2xl">{s.title}</h2>
+                <h2 className="display text-2xl">{s.title}</h2>
                 <p className="mt-3 max-w-xl leading-7 text-[var(--text-2)]">
                   {s.body}
                 </p>

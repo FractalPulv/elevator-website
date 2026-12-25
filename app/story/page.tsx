@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "The story — Elevator Scoreboard",
+  title: "The story | Elevator Scoreboard",
   description:
     "How Elevator Scoreboard went from a page on my portfolio site in 2024 to an iPhone app.",
 };
