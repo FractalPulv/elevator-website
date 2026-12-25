@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CONTACT_EMAIL, PRIVACY_UPDATED } from "@/app/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Elevator Scoreboard",
+  title: "Privacy Policy | Elevator Scoreboard",
   description: "How the Elevator Scoreboard app handles your data.",
 };
 
@@ -50,8 +50,8 @@ export default function PrivacyPolicy() {
           </p>
           <p>
             <strong className="text-[var(--text)]">Game data you create.</strong> Player names, chosen
-            avatars, and match history are stored on your device and synced through our backend so your games
-            and shared spectator rooms work across screens.
+            photos, and match history are stored on your device. When you host a live game, its players&apos;
+            names and photos and the scores also go to our backend, so people with the room code can follow.
           </p>
           <p>
             <strong className="text-[var(--text)]">Crash and error reports.</strong> If the app crashes or
@@ -60,7 +60,7 @@ export default function PrivacyPolicy() {
           </p>
           <p>
             <strong className="text-[var(--text)]">Purchases.</strong> If you buy Elevator Scoreboard Pro, our payments
-            provider processes the purchase and tells us your subscription status. We never receive your full
+            provider processes the purchase and tells us whether you own Pro. We never receive your full
             payment card details.
           </p>
           <p>
@@ -98,7 +98,7 @@ export default function PrivacyPolicy() {
             <li>Run the game, save your scores, and sync spectator rooms.</li>
             <li>Diagnose crashes and fix bugs.</li>
             <li>Understand, in aggregate, which features are used and how fast the app is.</li>
-            <li>Unlock and maintain Elevator Scoreboard Pro for accounts that purchased it.</li>
+            <li>Unlock and maintain Elevator Scoreboard Pro for people who bought it.</li>
           </ul>
           <p>We do not sell your data or use it for advertising.</p>
         </Section>
@@ -107,24 +107,23 @@ export default function PrivacyPolicy() {
           <p>The app relies on a small number of processors, each handling only what their function needs:</p>
           <ul className="list-disc space-y-2 pl-6">
             <li>
-              <strong className="text-[var(--text)]">Sentry</strong> (sentry.io) — crash and error reporting,
+              <strong className="text-[var(--text)]">Sentry</strong> (sentry.io): crash and error reporting,
               configured to not send personally identifying information.
             </li>
             <li>
-              <strong className="text-[var(--text)]">Convex</strong> — backend storage for the game and
-              scoreboard data you create, including spectator rooms.
+              <strong className="text-[var(--text)]">Convex</strong>: backend storage for live games.
             </li>
             <li>
-              <strong className="text-[var(--text)]">PostHog</strong> (EU Cloud, Frankfurt) — usage analytics and
+              <strong className="text-[var(--text)]">PostHog</strong> (EU Cloud, Frankfurt): usage analytics and
               session recordings, as described above.
             </li>
             <li>
-              <strong className="text-[var(--text)]">Expo</strong> (EAS Observe) — app start-up and screen
+              <strong className="text-[var(--text)]">Expo</strong> (EAS Observe): app start-up and screen
               load performance.
             </li>
             <li>
-              <strong className="text-[var(--text)]">RevenueCat</strong> — manages the Elevator Scoreboard Pro purchase
-              and subscription status.
+              <strong className="text-[var(--text)]">RevenueCat</strong>: manages the one-time Elevator Scoreboard Pro
+              purchase.
             </li>
           </ul>
           <p>Purchases are also processed by the Apple App Store or Google Play, under their own policies.</p>
@@ -132,8 +131,8 @@ export default function PrivacyPolicy() {
 
         <Section title="Data Retention">
           <p>
-            Game data lives on your device and in our backend for as long as you keep using the app. You can
-            remove players, matches, and rooms from within the app. Crash reports are retained only as long as
+            Players and matches stay on your device until you remove them or delete the app. Live games,
+            with their names and photos, are deleted from our backend 30 days after the last change. Crash reports are retained only as long as
             needed to investigate and resolve issues. Analytics events and session recordings are kept only
             as long as they help improve the app, within each provider&apos;s retention limits.
           </p>

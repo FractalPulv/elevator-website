@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CONTACT_EMAIL } from "@/app/lib/site";
 
 export const metadata: Metadata = {
-  title: "Support — Elevator Scoreboard",
+  title: "Support | Elevator Scoreboard",
   description: "Help with the Elevator Scoreboard app, and how to get in touch.",
 };
 

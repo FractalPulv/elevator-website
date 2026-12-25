@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { IN_STORE } from "@/app/lib/site";
 import { DeckCards, DeckProvider } from "@/app/components/Deck";
 import {
   ChartIcon,
@@ -90,22 +91,6 @@ const beats = [
   },
 ];
 
-// Landscape focus modes: the phone lies flat in the middle of the table.
-const landscapeShots = [
-  {
-    src: "/screenshots/landscape-predict.webp",
-    alt: "Landscape prediction focus mode: Luca can't call 2",
-    caption:
-      "Predictions go in one player at a time.",
-  },
-  {
-    src: "/screenshots/landscape-score.webp",
-    alt: "Landscape scoring grid with points for each player",
-    caption:
-      "Tap a player's card for each one they take. The points appear when the round is done.",
-  },
-];
-
 const chartPoints = [
   { Icon: ChartIcon, label: "A live chart of every round" },
   { Icon: TableIcon, label: "The full score table, round by round" },
@@ -162,12 +147,14 @@ export default function Home() {
                 </a>
               ))}
             </nav>
-            <a
-              href="#download"
-              className="btn btn--primary whitespace-nowrap !px-4 !py-2 !text-sm"
-            >
-              Get the app
-            </a>
+            {IN_STORE && (
+              <a
+                href="#download"
+                className="btn btn--primary whitespace-nowrap !px-4 !py-2 !text-sm"
+              >
+                Get the app
+              </a>
+            )}
           </div>
         </div>
       </header>
@@ -179,7 +166,6 @@ export default function Home() {
             id="hero"
             className="scroll-mt-28 px-5 pb-20 pt-14 sm:px-8 lg:pb-28 lg:pt-20"
           >
-            {/* TEMPORARY ?hero= switch; the fallback (prerendered) is the default hero */}
             <Hero />
           </section>
 
@@ -188,8 +174,7 @@ export default function Home() {
             <div className="mx-auto w-full max-w-5xl">
               <Reveal className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-14">
                 <div>
-                  <p className="eyebrow">First, the card game</p>
-                  <h2 className="display mt-5 text-4xl sm:text-5xl">
+                  <h2 className="display text-4xl sm:text-5xl">
                     Friends, a deck and a table
                   </h2>
                 </div>
@@ -223,8 +208,7 @@ export default function Home() {
           >
             <div className="mx-auto w-full max-w-5xl">
               <Reveal className="max-w-xl">
-                <p className="eyebrow">How it works</p>
-                <h2 className="display mt-5 text-4xl sm:text-5xl">
+                <h2 className="display text-4xl sm:text-5xl">
                   Every prediction, on record
                 </h2>
                 <p className="lede mt-6 max-w-md">
@@ -237,49 +221,12 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Landscape focus modes */}
-          <section id="landscape" className="scroll-mt-28 px-5 py-20 sm:px-8">
-            <div className="mx-auto w-full max-w-5xl">
-              <Reveal className="max-w-xl">
-                <p className="eyebrow">Landscape</p>
-                <h2 className="display mt-5 text-4xl sm:text-5xl">
-                  Turn it sideways
-                </h2>
-                <p className="lede mt-6">
-                  Turn the phone sideways for focus mode. It shows one player at a time and hides everything else.
-                </p>
-              </Reveal>
-
-              <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-10">
-                {landscapeShots.map((shot, i) => (
-                  <Reveal
-                    key={shot.src}
-                    delay={i * 0.08}
-                    className="flex flex-col items-center text-center"
-                  >
-                    <PhoneMockup
-                      src={shot.src}
-                      alt={shot.alt}
-                      landscape
-                      tilt={i === 0 ? "right" : "left"}
-                      width="min(100%, 28rem)"
-                    />
-                    <p className="mt-8 max-w-sm leading-6 text-[var(--text-2)]">
-                      {shot.caption}
-                    </p>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </section>
-
           {/* Features */}
           <section id="features" className="scroll-mt-28 px-5 py-20 sm:px-8">
             <div className="mx-auto w-full max-w-5xl">
               <Reveal className="max-w-xl">
-                <p className="eyebrow">Features</p>
-                <h2 className="display mt-5 text-4xl sm:text-5xl">
-                  Everything the table needs
+                <h2 className="display text-4xl sm:text-5xl">
+                  Also in the app
                 </h2>
               </Reveal>
 
@@ -585,15 +532,17 @@ export default function Home() {
                 className="mx-auto rounded-[22%] shadow-[0_20px_60px_var(--accent-glow)]"
               />
               <h2 className="display mt-7 text-5xl sm:text-6xl">
-                Get Elevator Scoreboard
+                {IN_STORE ? "Get Elevator Scoreboard" : "Coming soon to iPhone"}
               </h2>
               <p className="lede mx-auto mt-5 max-w-md">
                 A scoreboard for iPhone. Free for 3 to 4 players, with Pro for
                 bigger tables and live scores.
               </p>
-              <div className="mt-9 flex justify-center">
-                <StoreButtons />
-              </div>
+              {IN_STORE && (
+                <div className="mt-9 flex justify-center">
+                  <StoreButtons />
+                </div>
+              )}
             </Reveal>
           </section>
         </main>

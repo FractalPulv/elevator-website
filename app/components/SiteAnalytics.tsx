@@ -6,7 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 /*
- * Website analytics (the app itself has none). Same setup as lucapulv.com and
+ * Website analytics (the app has its own PostHog setup). Same setup as lucapulv.com and
  * the same PostHog project, so both sites show up together (filter by $host):
  * - persistence "memory": no cookies or local storage, so no consent banner
  * - all form inputs masked in replays

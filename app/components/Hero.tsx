@@ -1,12 +1,13 @@
 import { CardFan } from "@/app/components/CardFan";
 import { PhoneMockup } from "@/app/components/PhoneMockup";
-import { Reveal } from "@/app/components/Reveal";
 import { StoreButtons } from "@/app/components/StoreButtons";
 
+// No entrance animation: this is the first thing people see, so it has to be
+// there before any JavaScript runs.
 export function Hero() {
   return (
     <div className="mx-auto grid w-full max-w-5xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-2">
-      <Reveal>
+      <div>
         <p className="hero-kicker">For the Italian card game Ascensore</p>
         <h1 className="display hero-title mt-6 text-[2.75rem] sm:text-[3.5rem] lg:text-[3.4rem]">
           Score Elevator
@@ -22,10 +23,10 @@ export function Hero() {
           <StoreButtons />
           <span className="hero-cta__note">Free for 3 to 4 players</span>
         </div>
-      </Reveal>
+      </div>
 
       {/* the pair of phones, with the hand just dealt peeking out from under them */}
-      <Reveal delay={0.1}>
+      <div>
         <div className="relative flex h-[30rem] items-center justify-center sm:h-[36rem]">
           <div className="absolute left-[8%] top-0 z-10 hidden sm:block">
             <PhoneMockup
@@ -47,7 +48,7 @@ export function Hero() {
             />
           </div>
         </div>
-      </Reveal>
+      </div>
     </div>
   );
 }

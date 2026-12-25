@@ -1,7 +1,10 @@
 import Image from "next/image";
-import { APP_STORE_URL } from "@/app/lib/site";
+import { APP_STORE_URL, IN_STORE } from "@/app/lib/site";
 
 export function StoreButtons() {
+  if (!IN_STORE)
+    return <p className="store-soon">Coming soon to the App Store</p>;
+
   return (
     <div className="flex flex-col items-start gap-3">
       <a
@@ -17,8 +20,6 @@ export function StoreButtons() {
           priority
         />
       </a>
-      {/* Android isn't out yet — restore this note (or a Play badge) when it is.
-      <p className="text-sm text-[var(--text-3)]">Android version coming soon.</p> */}
     </div>
   );
 }
