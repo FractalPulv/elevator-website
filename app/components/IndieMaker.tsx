@@ -29,19 +29,20 @@ export function IndieMaker() {
           fill="url(#indie-body)"
         />
 
-        {/* the laptop, back towards us: a solid lid, its top edge lit by the screen */}
+        {/* the laptop, back towards us: the open lid leans our way, so its top
+            edge is the wider one, lit by the screen */}
         <path
-          d="M89 108 H151 Q155 108 155.5 112 L160 150 H80 L84.5 112 Q85 108 89 108 Z"
+          d="M82 106 H158 Q162 106 161.6 110 L157 150 H83 L78.4 110 Q78 106 82 106 Z"
           fill="url(#indie-lid)"
         />
         <path
-          d="M89 108.6 H151"
+          d="M82 106.6 H158"
           stroke="var(--accent)"
           strokeWidth="1.2"
           strokeLinecap="round"
         />
         <rect x="114" y="123" width="12" height="12" rx="3.5" fill="var(--accent)" />
-        <rect x="72" y="149" width="96" height="4" rx="2" fill="#4a4a57" />
+        <rect x="81" y="149.5" width="78" height="3.5" rx="1.75" fill="#4a4a57" />
 
         {/* a mug */}
         <path
