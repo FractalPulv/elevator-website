@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { IN_STORE } from "@/app/lib/site";
 import { DeckCards, DeckProvider } from "@/app/components/Deck";
 import {
   ChartIcon,
@@ -162,12 +163,14 @@ export default function Home() {
                 </a>
               ))}
             </nav>
-            <a
-              href="#download"
-              className="btn btn--primary whitespace-nowrap !px-4 !py-2 !text-sm"
-            >
-              Get the app
-            </a>
+            {IN_STORE && (
+              <a
+                href="#download"
+                className="btn btn--primary whitespace-nowrap !px-4 !py-2 !text-sm"
+              >
+                Get the app
+              </a>
+            )}
           </div>
         </div>
       </header>
@@ -585,15 +588,17 @@ export default function Home() {
                 className="mx-auto rounded-[22%] shadow-[0_20px_60px_var(--accent-glow)]"
               />
               <h2 className="display mt-7 text-5xl sm:text-6xl">
-                Get Elevator Scoreboard
+                {IN_STORE ? "Get Elevator Scoreboard" : "Coming soon to iPhone"}
               </h2>
               <p className="lede mx-auto mt-5 max-w-md">
                 A scoreboard for iPhone. Free for 3 to 4 players, with Pro for
                 bigger tables and live scores.
               </p>
-              <div className="mt-9 flex justify-center">
-                <StoreButtons />
-              </div>
+              {IN_STORE && (
+                <div className="mt-9 flex justify-center">
+                  <StoreButtons />
+                </div>
+              )}
             </Reveal>
           </section>
         </main>
