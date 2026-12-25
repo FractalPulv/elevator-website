@@ -10,4 +10,4 @@ export const APP_STORE_URL: string = "";
 export const IN_STORE = APP_STORE_URL !== "";
 
 // Last meaningful update to the privacy policy.
-export const PRIVACY_UPDATED = "October 20, 2026";
+export const PRIVACY_UPDATED = "December 25, 2026";
