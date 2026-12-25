@@ -4062,121 +4062,115 @@ button:focus-visible {
 }
 
 /* ---- Story page (/story) ---- */
-/* A vertical rule with a dot per milestone; the dates sit above each title. */
-.story-timeline {
+/* The old web page, with the app it became standing in front of it. */
+.story-then-now {
   position: relative;
-  list-style: none;
-  margin-top: 3.5rem;
-  padding-left: 1.75rem;
+  margin: 4rem 0 0;
+  padding-bottom: clamp(2rem, 7vw, 5rem);
+  padding-right: clamp(0rem, 6vw, 4.5rem);
 }
 
-.story-timeline::before {
-  content: "";
+.story-then-now__phone {
   position: absolute;
-  left: 0.3rem;
-  top: 0.4rem;
-  bottom: 0.4rem;
-  width: 1px;
-  background: var(--line);
+  right: 0;
+  bottom: 0;
 }
 
-.story-step {
-  position: relative;
+.story-browser {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #242424;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
 }
 
-.story-step + .story-step {
-  margin-top: 3.5rem;
+.story-browser__bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  background: #1a1a1e;
+  border-bottom: 1px solid var(--line-soft);
 }
 
-.story-step::before {
-  content: "";
-  position: absolute;
-  left: calc(-1.75rem + 0.3rem - 0.3rem);
-  top: 0.32rem;
+.story-browser__bar span {
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 999px;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--bg);
+  background: #3a3a42;
 }
 
-.story-step__date {
-  @apply text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-[var(--accent)];
-  font-variant-numeric: tabular-nums;
-}
-
-.story-step__body {
-  @apply mt-4 space-y-5 leading-7 text-[var(--text-2)];
-  max-width: 40rem;
-}
-
-.story-figure {
-  margin: 1.75rem 0;
-}
-
-/* Images are pre-cropped to these ratios; aspect-ratio + cover keeps the
-   grid even if a future image is a few pixels off. */
-.story-figure__shots {
+/* Date on the left, text beside it, pictures across the full width below. */
+.story-chapter {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.75rem 2rem;
+  margin-top: clamp(4.5rem, 10vw, 7.5rem);
 }
 
-/* two 4:5 shots side by side, even on a phone */
-.story-figure__shots--tall {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.story-chapter__date {
+  color: var(--text-3);
 }
 
-.story-figure__shots--tall .story-shot {
-  aspect-ratio: 4 / 5;
+.story-chapter__text {
+  max-width: 38rem;
 }
 
-.story-figure__shots--wide .story-shot {
-  aspect-ratio: 16 / 9;
+.story-chapter__text p {
+  margin-top: 1.1rem;
+  line-height: 1.75;
+  color: var(--text-2);
 }
 
-/* 4:3 photos: stacked on a phone, side by side from tablet up */
-.story-figure__shots--photos .story-shot {
-  aspect-ratio: 4 / 3;
+.story-chapter__media {
+  margin: 2rem 0 0;
 }
 
-@media (min-width: 640px) {
-  .story-figure__shots--photos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.story-chapter__media figcaption {
+  margin-top: 0.9rem;
+  font-size: 0.875rem;
+  color: var(--text-3);
+}
+
+@media (min-width: 768px) {
+  .story-chapter {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+
+  .story-chapter__date {
+    padding-top: 0.75rem;
+  }
+
+  .story-chapter__text {
+    grid-column: 2;
+  }
+
+  .story-chapter__media {
+    grid-column: 1 / -1;
+  }
+
+  .story-chapter__media:has(> .story-photo) {
+    grid-column: 2;
+    max-width: 38rem;
   }
 }
 
-.story-shot {
+.story-photo {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: 0.875rem;
-  background: var(--surface);
-  outline: 1px solid var(--line);
-  outline-offset: -1px;
-  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+  object-position: bottom;
+  border-radius: 1rem;
 }
 
-.story-figure__caption {
-  @apply mt-3 text-sm leading-6 text-[var(--text-3)];
+.story-phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 14rem));
+  justify-content: space-evenly;
+  align-items: center;
+  gap: clamp(0.75rem, 4vw, 3rem);
+  padding: 1rem 0;
 }
 
-/* thank-you names: a calm wrap of pills */
-.story-names {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
-  list-style: none;
-  padding: 0;
-}
-
-.story-name {
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text-2);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+.story-chapter__text .story-names {
+  color: var(--text);
 }
