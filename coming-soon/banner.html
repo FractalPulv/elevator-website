@@ -1,0 +1,48 @@
+<!doctype html><meta charset=utf8><style>
+*{box-sizing:border-box;margin:0}body{width:1600px;height:800px;overflow:hidden;background:#08080c;position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(700px 480px at var(--ax) 45%,rgba(124,116,255,.36),transparent 70%),radial-gradient(760px 520px at var(--bx) 60%,rgba(59,130,246,.22),transparent 70%),linear-gradient(#0b0b12,#060609)}
+.floor{position:absolute;left:-400px;right:-400px;bottom:-330px;height:760px;transform:perspective(900px) rotateX(72deg);background-image:linear-gradient(rgba(150,145,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(150,145,255,.13) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(closest-side,#000,transparent)}
+.scene{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 42%}
+.o{position:absolute;transform-style:preserve-3d}
+.l{position:absolute;inset:0;border-radius:var(--r)}
+canvas{position:absolute;inset:0;width:1600px;height:800px}
+.scr{overflow:hidden;background-size:cover}
+</style><body><div class=bg></div><div class=floor></div><div class=scene id=s></div><canvas id=c width=3200 height=1600></canvas>
+<script>
+const v=new URLSearchParams(location.search).get('v'),s=document.getElementById('s'),g=c.getContext('2d');g.scale(2,2);
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,N=()=>(R()+R()+R()-1.5)/1.5;
+function slab(x,y,w,h,r,t,depth,edge,inner,dim=1){const o=document.createElement('div');o.className='o';o.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;--r:${r}px;transform:${t}`;
+ let H=`<div class=l style="transform:translateZ(${-depth-70}px);background:rgba(0,0,0,.75);filter:blur(45px)"></div>`;
+ for(let i=0;i<=depth;i++){const k=i/depth,b=Math.round(edge[0]+(edge[1]-edge[0])*Math.sin(k*3.14));H+=`<div class=l style="transform:translateZ(${i-depth}px);background:rgb(${b},${b},${b+8})"></div>`}
+ o.innerHTML=H+inner;o.style.filter='';s.append(o);return o}
+const phone=(x,y,w,t,img)=>{const h=w*1305/600,b=w*.026;return slab(x,y,w+2*b,h+2*b,w*.17,t,22,[52,150],`<div class=l style="background:#050507;box-shadow:inset 0 0 0 1.5px #77778a"></div><div class="l scr" style="inset:${b}px;border-radius:${w*.145}px;background-image:url(${img})"></div><div class=l style="background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 32%)"></div><div style="position:absolute;left:36%;top:${b+w*.03}px;width:28%;height:${w*.082}px;border-radius:99px;background:#000"></div>`)};
+function stream(p,col,n,spread,fan=0){ // particles along a cubic bezier
+ const B=t=>[0,1].map(i=>(1-t)**3*p[0][i]+3*(1-t)**2*t*p[1][i]+3*(1-t)*t*t*p[2][i]+t**3*p[3][i]);
+ g.globalCompositeOperation='lighter';
+ for(const [w,a] of [[26,.035],[10,.08],[2.2,.75]]){const gr=g.createLinearGradient(...p[0],...p[3]);gr.addColorStop(0,col+'00');gr.addColorStop(.18,col);gr.addColorStop(.9,col);gr.addColorStop(1,col+'00');g.strokeStyle=gr;g.globalAlpha=a;g.lineWidth=w;g.beginPath();g.moveTo(...p[0]);g.bezierCurveTo(...p[1],...p[2],...p[3]);g.stroke()}
+ for(let i=0;i<n;i++){const t=R(),[x,y]=B(t),k=spread*(.25+Math.sin(t*3.14)+fan*t);dot(x+N()*k,y+N()*k,.5+R()**4*4.2,col,.25+R()*.75)}}
+function dot(x,y,r,col,a){g.globalCompositeOperation='lighter';g.globalAlpha=a*.3;const q=g.createRadialGradient(x,y,0,x,y,r*5);q.addColorStop(0,col);q.addColorStop(1,col+'00');g.fillStyle=q;g.beginPath();g.arc(x,y,r*5,0,7);g.fill();g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();if(r>2.4){g.fillStyle='#fff';g.globalAlpha=a*.8;g.beginPath();g.arc(x,y,r*.45,0,7);g.fill()}}
+function burst(cx,cy,rx,ry,n,cols){for(let i=0;i<n;i++){const a=R()*6.283,d=1+R()**2.2*.9;dot(cx+Math.cos(a)*rx*d,cy+Math.sin(a)*ry*d,.5+R()**4*3.6,cols[i%cols.length],(.35+R()*.65)*(2-d))}}
+const css=(k,x)=>document.body.style.setProperty(k,x);
+if(v=='app'){css('--ax','26%');css('--bx','76%');
+ phone(1190,120,262,'rotateY(-34deg) rotateX(9deg) rotateZ(5deg) translateZ(-60px)','lock-screen.jpg');
+ phone(905,70,250,'rotateY(-30deg) rotateX(9deg) rotateZ(4deg) translateZ(-190px)','chart-portrait.jpg');
+ phone(200,48,306,'rotateY(33deg) rotateX(10deg) rotateZ(-5deg) translateZ(40px)','predict-dark.jpg');
+ const P=['#3b82f6','#f97316','#22c55e','#d946ef'];
+ P.forEach((k,i)=>{const y=250+i*78;stream([[560,y],[700,y-70+i*26],[800,270+i*30],[968,285+i*27]],k,150,30);
+  stream([[560,y],[690,y+230+i*18],[930,700+i*14],[1200,560+i*22]],k,130,24)});
+}else{css('--ax','74%');css('--bx','22%');
+ const pane=(x,y,k,t,img,bw,dim)=>{const w=620*k,h=390*k,im=(ox,oy)=>`background:url(${img}) ${-ox*k}px ${-oy*k}px/${1440*k}px ${900*k}px`;
+  const o=slab(x,y,w,h,22,t,16,[34,110],`<div class="l scr" style="${im(160,250)};filter:brightness(${dim})"></div><div class=l style="box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2);background:linear-gradient(120deg,rgba(255,255,255,.10),transparent 35%)"></div>
+  <div style="position:absolute;left:${(206-160)*k}px;top:${(535-250)*k}px;width:${bw*k}px;height:${56*k}px;background:#0a0a0c"></div>
+  <div id=${dim==1?'nb':'ob'} style="position:absolute;left:${(206-160)*k}px;top:${(535-250)*k}px;width:${bw*k}px;height:${56*k}px;border-radius:${dim==1?99:10}px;${im(206,535)};transform:translateZ(${dim==1?95:45}px) scale(${dim==1?1.12:1});filter:brightness(${dim==1?1.35:.75});box-shadow:0 ${dim==1?50:24}px 50px rgba(0,0,0,.8)${dim==1?',0 0 0 1.5px #a9a2ff,0 0 46px rgba(139,130,255,.75)':''}"></div>`);return o};
+ pane(118,170,.94,'rotateY(34deg) rotateX(12deg) rotateZ(-3deg) translateZ(-150px)','web-old.png',164,.62);
+ pane(800,150,1.13,'rotateY(-27deg) rotateX(12deg) rotateZ(3deg) translateZ(20px)','web-new.png',272,1);
+ const b=nb.getBoundingClientRect(),o=ob.getBoundingClientRect(),cols=['#8b82ff','#b9b4ff','#3b82f6','#d946ef'];
+ const x0=o.right+14,y0=o.top+o.height/2,x1=b.left-34,y1=b.top+b.height/2;
+ ['#8b82ff','#3b82f6','#d946ef'].forEach((k,i)=>stream([[x0,y0+i*5-5],[x0+190,y0+150+i*16],[x1-230,y1+120+i*14],[x1,y1+i*3-3]],k,190,34));
+ g.globalAlpha=1;g.strokeStyle='#d6d3ff';g.lineWidth=5;g.lineCap=g.lineJoin='round';g.shadowColor='#8b82ff';g.shadowBlur=30;g.beginPath();g.moveTo(x1-24,y1-6);g.lineTo(x1+4,y1);g.lineTo(x1-12,y1+24);g.stroke();g.shadowBlur=0;
+ burst(b.left+b.width/2,b.top+b.height/2,b.width*.56,b.height*.75,240,cols);
+}
+for(let i=0;i<90;i++)dot(R()*1600,R()*800,.4+R()*1.1,'#a9a2ff',R()*.35);
+</script>
