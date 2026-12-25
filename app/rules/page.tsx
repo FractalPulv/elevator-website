@@ -119,7 +119,7 @@ export default function Rules() {
           </section>
 
           <div className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-2">
-            {sections.map((s, i) => (
+            {sections.map((s) => (
               <section
                 key={s.title}
                 // the round's end card links here: #rules-calling, #rules-scoring...
