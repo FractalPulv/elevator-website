@@ -1803,6 +1803,15 @@ button:focus-visible {
   pointer-events: none;
 }
 
+/* on a phone the top player sits in the middle of a narrow table: make room */
+@media (max-width: 639px) {
+  .round-demo:not(.round-demo--compact) .round-demo__round {
+    top: -2.1rem;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.64rem;
+  }
+}
+
 /* what a player says as they call, from their seat towards the table */
 .round-demo__says {
   position: absolute;
