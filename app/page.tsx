@@ -8,6 +8,7 @@ import {
   TableIcon,
   TrophyIcon,
 } from "@/app/components/Icons";
+import { Film } from "@/app/components/Film";
 import { Hero } from "@/app/components/Hero";
 import { PhoneMockup } from "@/app/components/PhoneMockup";
 import { PhoneVideo, type Cue } from "@/app/components/PhoneVideo";
@@ -167,6 +168,21 @@ export default function Home() {
             className="scroll-mt-28 px-5 pb-20 pt-14 sm:px-8 lg:pb-28 lg:pt-20"
           >
             <Hero />
+          </section>
+
+          {/* The app in a minute, played with sound when asked for */}
+          <section
+            id="video"
+            aria-label="Video: Elevator Scoreboard in use"
+            className="scroll-mt-28 px-5 pb-20 sm:px-8"
+          >
+            <Reveal className="mx-auto w-full max-w-5xl">
+              <Film
+                name="app"
+                label="Elevator Scoreboard keeping score of a card game"
+                length="1:13"
+              />
+            </Reveal>
           </section>
 
           {/* The card game itself: people, a deck, a table */}

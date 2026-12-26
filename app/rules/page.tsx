@@ -4,6 +4,7 @@ import Link from "next/link";
 import { DeckGrid } from "@/app/components/DeckGrid";
 import { DeckProvider } from "@/app/components/Deck";
 import { RoundDemo } from "@/app/components/RoundDemo";
+import { RulesFilm } from "@/app/components/RulesFilm";
 
 export const metadata: Metadata = {
   title: "How to play | Elevator Scoreboard",
@@ -113,6 +114,14 @@ export default function Rules() {
             tricks isn&rsquo;t the point. Every round you say how many
             you&rsquo;ll take, and you only score if you take exactly that many.
           </p>
+
+          <section
+            id="video"
+            aria-label="Video: how to play Elevator"
+            className="mt-12 scroll-mt-10"
+          >
+            <RulesFilm />
+          </section>
 
           <section className="tile mt-12 !p-6 sm:!p-10">
             <RoundDemo title="One round, from above" />
