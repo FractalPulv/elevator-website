@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { IN_STORE } from "@/app/lib/site";
-import { AppFilm } from "@/app/components/AppFilm";
 import { DeckCards, DeckProvider } from "@/app/components/Deck";
 import {
   ChartIcon,
@@ -9,6 +8,7 @@ import {
   TableIcon,
   TrophyIcon,
 } from "@/app/components/Icons";
+import { Film } from "@/app/components/Film";
 import { Hero } from "@/app/components/Hero";
 import { PhoneMockup } from "@/app/components/PhoneMockup";
 import { PhoneVideo, type Cue } from "@/app/components/PhoneVideo";
@@ -177,7 +177,11 @@ export default function Home() {
             className="scroll-mt-28 px-5 pb-20 sm:px-8"
           >
             <Reveal className="mx-auto w-full max-w-5xl">
-              <AppFilm />
+              <Film
+                name="app"
+                label="Elevator Scoreboard keeping score of a card game"
+                length="1:13"
+              />
             </Reveal>
           </section>
 

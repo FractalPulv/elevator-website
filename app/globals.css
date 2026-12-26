@@ -170,7 +170,7 @@ button:focus-visible {
   @apply mt-2 max-w-sm leading-6 text-[var(--text-2)];
 }
 
-/* ---- The app video under the hero ---- */
+/* ---- Narrated videos: the app on the home page, the rules on theirs ---- */
 .film {
   position: relative;
   overflow: hidden;
@@ -196,6 +196,11 @@ button:focus-visible {
   place-items: center;
   width: 100%;
   cursor: pointer;
+}
+
+.film[data-button="low"] .film__play {
+  place-items: end center;
+  padding-bottom: 4.5%;
 }
 
 .film__play:focus-visible {
