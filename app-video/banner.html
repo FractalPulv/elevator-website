@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf8><style>
+*{box-sizing:border-box;margin:0}body{width:1600px;height:800px;overflow:hidden;background:#08080c;position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(700px 480px at var(--ax) 45%,rgba(118,108,245,.42),transparent 70%),radial-gradient(760px 520px at var(--bx) 60%,rgba(106,98,240,.26),transparent 70%),linear-gradient(#0b0b12,#060609)}
+.floor{position:absolute;left:-400px;right:-400px;bottom:-330px;height:760px;transform:perspective(900px) rotateX(72deg);background-image:linear-gradient(rgba(150,145,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(150,145,255,.12) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(closest-side,#000,transparent)}
+.scene{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 42%}
+.o{position:absolute;transform-style:preserve-3d}
+.l{position:absolute;inset:0;border-radius:var(--r)}
+canvas{position:absolute;inset:0;width:1600px;height:800px}
+.scr{overflow:hidden;background-size:cover}
+</style><body><div class=bg></div><div class=floor></div><div class=scene id=s></div><canvas style='z-index:1' id=c width=3200 height=1600></canvas>
+<div id=top_ style='position:absolute;inset:0;z-index:2'></div>
+<script>
+const v=new URLSearchParams(location.search).get('v'),s=document.getElementById('s'),g=c.getContext('2d');g.scale(2,2);
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,N=()=>(R()+R()+R()-1.5)/1.5;
+function slab(x,y,w,h,r,t,depth,edge,inner,dim=1){const o=document.createElement('div');o.className='o';o.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;--r:${r}px;transform:${t}`;
+ let H=`<div class=l style="transform:translateZ(${-depth-70}px);background:rgba(0,0,0,.75);filter:blur(45px)"></div>`;
+ for(let i=0;i<=depth;i++){const k=i/depth,b=Math.round(edge[0]+(edge[1]-edge[0])*Math.sin(k*3.14));H+=`<div class=l style="transform:translateZ(${i-depth}px);background:rgb(${b},${b},${b+8})"></div>`}
+ o.innerHTML=H+inner;o.style.filter='';s.append(o);return o}
+const phone=(x,y,w,t,img)=>{const h=w*1305/600,b=w*.026;return slab(x,y,w+2*b,h+2*b,w*.17,t,22,[52,150],`<div class=l style="transform:translateZ(1px);background:#050507;box-shadow:inset 0 0 0 1.5px #77778a"></div><div class="l scr" style="inset:${b}px;border-radius:${w*.145}px;background-image:url(${img});transform:translateZ(2px)"></div><div class=l style="transform:translateZ(3px);background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 32%)"></div><div style="position:absolute;left:36%;top:${b+w*.03}px;width:28%;height:${w*.082}px;border-radius:99px;transform:translateZ(3px);background:#000"></div>`)};
+function stream(p,col,n,spread,fan=0){ // particles along a cubic bezier
+ const B=t=>[0,1].map(i=>(1-t)**3*p[0][i]+3*(1-t)**2*t*p[1][i]+3*(1-t)*t*t*p[2][i]+t**3*p[3][i]);
+ g.globalCompositeOperation='lighter';
+ for(const [w,a] of [[26,.035],[10,.08],[2.2,.75]]){const gr=g.createLinearGradient(...p[0],...p[3]);gr.addColorStop(0,col+'00');gr.addColorStop(.18,col);gr.addColorStop(.9,col);gr.addColorStop(1,col+'00');g.strokeStyle=gr;g.globalAlpha=a;g.lineWidth=w;g.beginPath();g.moveTo(...p[0]);g.bezierCurveTo(...p[1],...p[2],...p[3]);g.stroke()}
+ for(let i=0;i<n;i++){const t=R(),[x,y]=B(t),k=spread*(.25+Math.sin(t*3.14)+fan*t);dot(x+N()*k,y+N()*k,.5+R()**4*4.2,col,.25+R()*.75)}}
+function dot(x,y,r,col,a){g.globalCompositeOperation='lighter';g.globalAlpha=a*.3;const q=g.createRadialGradient(x,y,0,x,y,r*5);q.addColorStop(0,col);q.addColorStop(1,col+'00');g.fillStyle=q;g.beginPath();g.arc(x,y,r*5,0,7);g.fill();g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();if(r>2.4){g.fillStyle='#fff';g.globalAlpha=a*.8;g.beginPath();g.arc(x,y,r*.45,0,7);g.fill()}}
+function burst(cx,cy,rx,ry,n,cols){for(let i=0;i<n;i++){const a=R()*6.283,d=1+R()**2.2*.9;dot(cx+Math.cos(a)*rx*d,cy+Math.sin(a)*ry*d,.5+R()**4*3.6,cols[i%cols.length],(.35+R()*.65)*(2-d))}}
+const css=(k,x)=>document.body.style.setProperty(k,x);css('--ax','62%');css('--bx','18%');
+const T='rotateY(-20deg) rotateX(13deg) rotateZ(3deg)';
+// the homepage, behind
+slab(85,60,860,537.5,22,'rotateY(24deg) rotateX(8deg) rotateZ(-3deg) translateZ(-260px)',16,[95,190],`<div class="l scr" style="background-image:url(hero.png);transform:translateZ(1px)"></div><div class=l style="transform:translateZ(3px);box-shadow:inset 0 0 0 1.5px rgba(190,186,255,.38)"></div>`);
+// the video, out in front, with its play button lifted off the table
+const w=930,k=w/1024,h=576*k,pw=222*k,ph=50.2*k;
+slab(560,150,w,h,24,T,22,[120,225],`<div class="l scr" style="background-image:url(film.png);transform:translateZ(1px)"></div><div class=l style="transform:translateZ(3px);box-shadow:inset 0 0 0 1.5px rgba(190,186,255,.38)"></div>
+<div style="position:absolute;left:${401*k}px;top:${276*k}px;width:${pw}px;height:${ph}px;border-radius:99px;background:rgba(0,0,0,.5);filter:blur(12px);transform:translateZ(2px)"></div>
+<div id=pill style="position:absolute;left:${401*k}px;top:${262.9*k}px;width:${pw}px;height:${ph}px;border-radius:99px;background:#fff url(pill.png) center/100% 100%;transform:translateZ(110px) scale(1.4);box-shadow:0 26px 34px rgba(0,0,0,.45),0 0 60px rgba(137,131,255,.85)"></div>`);
+const b=pill.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+stream([[190,640],[380,800],[850,720],[b.left+70,b.bottom+10]],'#8983ff',190,30);
+burst(cx,cy,b.width*.6,b.height*1.05,150,['#8983ff','#6a62f0','#c9c6ff']);
+for(let i=0;i<90;i++)dot(R()*1600,R()*800,.4+R()*1.1,'#b9b5ff',R()*.35);
+</script>
