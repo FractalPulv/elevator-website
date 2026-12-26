@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { IN_STORE } from "@/app/lib/site";
+import { AppFilm } from "@/app/components/AppFilm";
 import { DeckCards, DeckProvider } from "@/app/components/Deck";
 import {
   ChartIcon,
@@ -167,6 +168,17 @@ export default function Home() {
             className="scroll-mt-28 px-5 pb-20 pt-14 sm:px-8 lg:pb-28 lg:pt-20"
           >
             <Hero />
+          </section>
+
+          {/* The app in a minute, played with sound when asked for */}
+          <section
+            id="video"
+            aria-label="Video: Elevator Scoreboard in use"
+            className="scroll-mt-28 px-5 pb-20 sm:px-8"
+          >
+            <Reveal className="mx-auto w-full max-w-5xl">
+              <AppFilm />
+            </Reveal>
           </section>
 
           {/* The card game itself: people, a deck, a table */}
