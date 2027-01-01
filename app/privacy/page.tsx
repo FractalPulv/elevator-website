@@ -71,10 +71,11 @@ export default function PrivacyPolicy() {
             codes and anything else you type are never included, and nothing is used for advertising.
           </p>
           <p>
-            <strong className="text-[var(--text)]">Session recordings.</strong> To find and fix bugs, the app may
-            record how you move through its screens (a visual replay, plus technical logs and network timing).
-            Text on screen, including player names, can appear in these recordings; images such as player photos
-            and the system photo picker are hidden.
+            <strong className="text-[var(--text)]">Session recordings.</strong> To find and fix bugs, the app
+            records how you move through its screens (a visual replay, plus technical logs and network timing).
+            Text on screen can appear in these recordings, including player names, room codes and what you type,
+            such as a name or a feedback message. Images such as player photos and the system photo picker are
+            hidden. Recording is on from the first time you open the app, until you turn it off.
           </p>
           <p>
             <strong className="text-[var(--text)]">Your choice.</strong> You can turn off usage analytics and
