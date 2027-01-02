@@ -512,204 +512,215 @@ button:focus-visible {
 }
 
 /* ---- What's said at the table ----
-   The bubbles belong to the players sitting around the phone, just out of shot: each one
-   hangs off its speaker (a coloured seat on the outer side), and its tail points back to
-   them, never at the phone. */
-.bubble {
+   The players sit on both sides of the phone, each level with their own row in the app.
+   They wait dimmed, light up to speak, and what they said stays up beside the number. */
+.caller {
+  --bubble: #f4f4f6;
   position: absolute;
   z-index: 20;
   display: flex;
-  align-items: flex-end;
-  gap: 0.45rem;
-  opacity: 0;
-  transform: translateY(var(--bubble-lift, -50%)) translateX(var(--from, 0))
-    scale(0.85);
-  transition:
-    opacity 200ms ease,
-    transform 320ms cubic-bezier(0.3, 1.3, 0.5, 1);
+  align-items: center;
+  gap: 0.8rem;
+  translate: 0 -50%;
   pointer-events: none;
 }
 
-.bubble[data-on] {
-  opacity: 1;
-  transform: translateY(var(--bubble-lift, -50%)) translateX(0) scale(1);
+/* Faces next to the phone, so they line up; the bubbles open outwards. */
+.caller--left {
+  right: calc(100% + 1rem);
+  flex-direction: row-reverse;
 }
 
-/* The speaker: a seat in their colour, half out of frame. */
-.bubble__who {
+.caller--right {
+  left: calc(100% + 1rem);
+}
+
+.caller__face {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 1.9rem;
-  height: 1.9rem;
-  margin-bottom: -0.7rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #fff;
-  background:
-    radial-gradient(
-      circle at 34% 28%,
-      rgba(255, 255, 255, 0.35),
-      transparent 55%
-    ),
-    var(--who);
-  box-shadow:
-    0 0 0 3px var(--bg),
-    0 8px 20px rgba(0, 0, 0, 0.5);
+  background: var(--who);
+  opacity: 0.32;
+  transition:
+    opacity 300ms ease,
+    box-shadow 300ms ease;
 }
 
-.bubble__box {
+.caller__face svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  fill: #fff;
+}
+
+.caller__bubble {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  padding: 0.5rem 0.85rem 0.55rem;
-  border-radius: 1.1rem;
-  background: #f4f4f6;
+  padding: 0.5rem 0.95rem 0.55rem;
+  border-radius: 1.15rem;
+  background: var(--bubble);
   color: #0a0a0c;
-  font-size: 1.02rem;
-  font-weight: 650;
-  line-height: 1.2;
-  white-space: nowrap;
-  /* one shadow round body and tail together (a box-shadow would skip the tail and
-     darken where it tucks in) */
-  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.42))
-    drop-shadow(0 2px 3px rgb(0 0 0 / 0.28));
-}
-
-/* the tail: a curl from the bubble's bottom corner towards the speaker */
-.bubble__tail {
-  position: absolute;
-  z-index: -1;
-  bottom: -0.25rem;
-  width: 1.125rem;
-  height: 1rem;
-  fill: #f4f4f6;
-  overflow: visible;
-}
-
-.bubble__name {
-  font-size: 0.68rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  color: #6b6c73;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 260ms ease,
+    scale 340ms cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
-.bubble__text {
+/* The bubble grows out of the speaker, and its tail points back at them. */
+.caller--left .caller__bubble {
+  transform-origin: calc(100% + 0.5rem) 50%;
+}
+
+.caller--right .caller__bubble {
+  transform-origin: -0.5rem 50%;
+}
+
+.caller__bubble::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.75rem;
+  height: 0.95rem;
+  background: var(--bubble);
+  translate: 0 -50%;
+}
+
+.caller--right .caller__bubble::before {
+  right: calc(100% - 0.2rem);
+  clip-path: path("M12 0C9 5 5 7.2 0 7.6C5 8 9 10.2 12 15.2Z");
+}
+
+.caller--left .caller__bubble::before {
+  left: calc(100% - 0.2rem);
+  clip-path: path("M0 0C3 5 7 7.2 12 7.6C7 8 3 10.2 0 15.2Z");
+}
+
+.caller[data-state="speaking"] .caller__face {
+  opacity: 1;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--who) 30%, transparent);
+}
+
+.caller[data-state="said"] .caller__face {
+  opacity: 1;
+}
+
+.caller:not([data-state="waiting"]) .caller__bubble {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Said and locked in: still there to check, no longer asking for attention. */
+.caller[data-state="said"] {
+  --bubble: #2b2b31;
+}
+
+.caller[data-state="said"] .caller__bubble {
+  color: #d9d9de;
+}
+
+.caller__bubble,
+.caller__bubble::before {
+  transition-property: opacity, scale, background-color, color;
+}
+
+.caller__text {
   display: block;
 }
 
 /* A change of mind: the old words give way and the new ones settle in. */
-.bubble__text[data-swap] {
-  animation: bubble-swap 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.caller__text[data-swap] {
+  animation: caller-swap 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Stopped mid-word by the rule: a small, quick "no". */
-.bubble__box[data-stall] {
-  animation: bubble-stall 420ms ease-in-out both;
+/* Stopped by the rule: a small, quick "no". */
+.caller__bubble[data-stall] {
+  animation: caller-stall 420ms ease-in-out both;
 }
 
-@keyframes bubble-swap {
+@keyframes caller-swap {
   from {
     opacity: 0;
     transform: translateY(0.35rem);
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
-@keyframes bubble-stall {
-  0%,
-  100% {
-    translate: 0;
-  }
-  25% {
-    translate: -3px;
+@keyframes caller-stall {
+  25%,
+  75% {
+    translate: -4px;
   }
   50% {
-    translate: 3px;
-  }
-  75% {
-    translate: -2px;
+    translate: 4px;
   }
 }
 
-/* Speaker on the left: seat outermost, bubble towards the phone, just overlapping it. */
-.bubble--left {
-  --from: 0.6rem;
-  right: calc(100% - 0.9rem);
-  transform-origin: 0% 100%;
-}
-
-/* the tail covers this corner, so it stays square underneath */
-.bubble--left .bubble__box {
-  border-bottom-left-radius: 0;
-}
-
-.bubble--left .bubble__tail {
-  left: -0.5rem;
-}
-
-.bubble--right {
-  --from: -0.6rem;
-  left: calc(100% - 0.9rem);
-  flex-direction: row-reverse;
-  transform-origin: 100% 100%;
-}
-
-.bubble--right .bubble__box {
-  border-bottom-right-radius: 0;
-}
-
-.bubble--right .bubble__tail {
-  right: -0.5rem;
-  scale: -1 1;
-}
-
-/* Narrow screens: the steps stack and the phone fills the column, so the speakers lean
-   in over the phone's edge rather than run off the page. */
-@media (max-width: 767px) {
-  /* Sit just above the speaker's row, so the row being tapped stays visible. */
-  .bubble {
-    --bubble-lift: calc(-100% - 0.5rem);
+/* Narrow screens: no room for face and bubble side by side, so the face sits on the
+   phone's edge with the bubble above it. */
+@media (max-width: 1023px) {
+  .caller {
+    flex-direction: column;
+    gap: 0.55rem;
+    /* the face, not the pair, lines up with the row */
+    translate: 0 calc(-100% + 1.1rem);
   }
 
-  .bubble--left {
-    right: calc(100% - 2.6rem);
+  .caller--left {
+    right: calc(100% - 0.8rem);
+    align-items: flex-end;
   }
 
-  .bubble--right {
-    left: calc(100% - 2.6rem);
+  .caller--right {
+    left: calc(100% - 0.8rem);
+    align-items: flex-start;
   }
 
-  .bubble__box {
-    width: max-content;
-    max-width: 6.4rem;
-    text-align: left;
-    padding: 0.45rem 0.75rem 0.5rem;
-    font-size: 0.88rem;
-    white-space: normal;
+  .caller__face {
+    order: 2;
+    width: 2.2rem;
+    height: 2.2rem;
   }
 
-  /* The seat tucks under the bubble's outer corner instead of taking width beside it. */
-  .bubble__who {
-    position: absolute;
-    bottom: -1.05rem;
-    width: 1.6rem;
-    height: 1.6rem;
-    margin: 0;
-    font-size: 0.7rem;
+  .caller__face svg {
+    width: 1.4rem;
+    height: 1.4rem;
   }
 
-  .bubble--left .bubble__who {
-    left: -0.4rem;
+  .caller__bubble {
+    padding: 0.35rem 0.65rem 0.4rem;
+    font-size: 0.94rem;
   }
 
-  .bubble--right .bubble__who {
-    right: -0.4rem;
+  .caller--right .caller__bubble {
+    transform-origin: 1.1rem calc(100% + 0.5rem);
+  }
+
+  .caller--left .caller__bubble {
+    transform-origin: calc(100% - 1.1rem) calc(100% + 0.5rem);
+  }
+
+  .caller .caller__bubble::before {
+    top: calc(100% - 0.15rem);
+    width: 0.95rem;
+    height: 0.65rem;
+    translate: none;
+    clip-path: path("M0 0C5 2.5 7.2 5.5 7.6 10.4C8 5.5 10.2 2.5 15.2 0Z");
+  }
+
+  .caller--right .caller__bubble::before {
+    right: auto;
+    left: 0.65rem;
+  }
+
+  .caller--left .caller__bubble::before {
+    left: auto;
+    right: 0.65rem;
   }
 }
 

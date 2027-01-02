@@ -37,41 +37,40 @@ const C = {
   Sofia: "#22c55e",
   Luca: "#d946ef",
 };
-const say = (
-  name: keyof typeof C,
-  text: string,
-  from: number,
-  to: number,
-  side: Cue["side"],
-  y: number,
-): Cue => ({
-  name,
-  color: C[name],
-  text,
-  from,
-  to,
-  side,
-  y,
-});
+// One round of one game, recorded in the app (round 5, five cards each). Each player speaks
+// just before their number is tapped in. Luca goes last, so he can't say 2: that would make
+// the calls add up to the five cards in hand, and the app turns it down.
+const calls: Cue[] = [
+  { name: "Giulia", text: "Two.", at: 0.2, until: 2.4, side: "left", y: 0.247 },
+  { name: "Marco", text: "One.", at: 2.9, until: 4.9, side: "right", y: 0.355 },
+  { name: "Sofia", text: "Zero.", at: 5.3, until: 6.6, side: "left", y: 0.463 },
+  {
+    name: "Luca",
+    text: "Two.",
+    at: 7,
+    until: 11.75,
+    then: { at: 9.8, text: "One, then." },
+    side: "right",
+    y: 0.571,
+  },
+].map((c) => ({ ...c, color: C[c.name as keyof typeof C] }) as Cue);
 
-// One round of one game, recorded in the app (round 5, five cards each). The bubbles are
-// what's said at the table, timed to the recording: someone calls, the phone records it.
-// Only the calls are spoken; tricks get tapped in quietly as they're won.
 const steps: Step[] = [
   {
     title: "Predict",
-    body: "Each player says how many they'll take. Tap it in and lock it.",
+    body: "Everyone says how many they'll take, and you lock it in. The calls can't add up to the cards in hand, so the app stops the last player.",
     src: "/clips/predict.mp4",
-    label: "Giulia's call of 2 is entered and locked",
-    tilt: "right",
-    cues: [say("Giulia", "Two.", 0.2, 3.4, "left", 0.25)],
+    label:
+      "Giulia calls 2, Marco 1 and Sofia 0. Luca tries 2, the app says he can't, and he calls 1",
+    tilt: "none",
+    cues: calls,
   },
   {
     title: "Score",
     body: "Tap in each win as it happens. Get your prediction exactly right and you score. The totals update as you go.",
     src: "/clips/score.mp4",
     label: "Each player's wins are entered and the round's points appear",
-    tilt: "left",
+    tilt: "none",
     cues: [],
   },
 ];
