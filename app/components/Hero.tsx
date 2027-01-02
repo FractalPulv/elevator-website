@@ -40,7 +40,7 @@ export function Hero() {
           <div className="relative z-10 sm:ml-[34%] sm:mt-20">
             <PhoneMockup
               src="/screenshots/chart-portrait.jpg"
-              alt="Score chart and podium after five rounds"
+              alt="Score chart and podium after eight rounds"
               tilt="left"
               width="15.5rem"
               glow

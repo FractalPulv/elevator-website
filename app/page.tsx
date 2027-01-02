@@ -334,7 +334,7 @@ export default function Home() {
                   <div className="pointer-events-none absolute inset-x-8 top-[9.5rem]">
                     <PhoneMockup
                       src="/screenshots/home-dark.jpg"
-                      alt="Games screen: continue the game in round 6"
+                      alt="Games screen: continue the game in round 9"
                       width="100%"
                     />
                   </div>
@@ -349,8 +349,8 @@ export default function Home() {
                     Portrait or landscape
                   </h3>
                   <p className="mt-1.5 leading-6 text-[var(--text-2)]">
-                    Every screen works both ways. Turn the phone for focus mode:
-                    one player at a time.
+                    Turn the phone and every player gets a column, with numbers big
+                    enough to read from across the table.
                   </p>
                   <div className="mt-auto pt-4">
                     <RotateShot
@@ -360,7 +360,7 @@ export default function Home() {
                       }}
                       landscape={{
                         src: "/screenshots/rotate-landscape.webp",
-                        alt: "The same moment on its side: Giulia's call of 2 in focus mode",
+                        alt: "The same moment on its side: one column per player and Giulia's 2 in big numbers",
                       }}
                     />
                   </div>
@@ -513,7 +513,7 @@ export default function Home() {
                     <div className="hidden w-[22rem] max-w-[60%] sm:block">
                       <PhoneMockup
                         src="/screenshots/six-score.webp"
-                        alt="Scoring grid for six players"
+                        alt="Six columns, one per player, with the wins and points of round 5"
                         landscape
                         width="100%"
                       />

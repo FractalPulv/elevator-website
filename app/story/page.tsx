@@ -150,7 +150,7 @@ export default function Story() {
           />
           <PhoneMockup
             src="/screenshots/chart-portrait.jpg"
-            alt="The iPhone app: a chart of the scores after five rounds"
+            alt="The iPhone app: a chart of the scores after eight rounds"
             tilt="left"
             width="clamp(7.5rem, 23vw, 15rem)"
             className="story-then-now__phone"
@@ -231,7 +231,7 @@ export default function Story() {
               />
               <PhoneMockup
                 src="/screenshots/predict-dark.jpg"
-                alt="Calling tricks in round 5"
+                alt="Round 5: Luca tries to bid 2 and the app says he can't"
                 width="100%"
               />
               <PhoneMockup
