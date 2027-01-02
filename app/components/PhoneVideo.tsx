@@ -3,18 +3,20 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PhoneMockup } from "@/app/components/PhoneMockup";
 
-/** Something said at the table while the clip plays, timed to the recording. */
+/** Someone at the table, and what they say while the clip plays, timed to the recording. */
 export type Cue = {
-  from: number;
-  to: number;
   name: string;
   color: string;
   text: string;
-  /** The speaker changes their mind mid-sentence: from `at`, the bubble says `text` instead. */
+  /** When they say it, in seconds. What they said stays up until the clip starts over. */
+  at: number;
+  /** When it's locked in the app: the next player has the floor and this one settles back. */
+  until: number;
+  /** The speaker changes their mind: from `at`, the bubble says `text` instead. */
   then?: { at: number; text: string };
-  /** Which side of the phone the speaker sits on. */
+  /** Which side of the phone they sit on. */
   side: "left" | "right";
-  /** Height on the phone, 0 (top) to 1 (bottom). */
+  /** Height of their row on the phone, 0 (top) to 1 (bottom). */
   y: number;
 };
 
@@ -58,26 +60,19 @@ const subscribeReducedMotion = (cb: () => void) => {
 // How long the speaker stalls (a small "no" shake) before the bubble changes its words.
 const STALL = 0.5;
 
-// The bubble's tail, drawn for a speaker on the left (CSS mirrors it for the right). Its
-// square end reaches well inside the bubble, so body and tail fill as one shape and the
-// bubble's drop-shadow outlines both together. The curves meet the bubble's edges at a
-// tangent, so there's no corner where they join.
-function BubbleTail() {
+// The app's own player picture, so the person beside the phone and the row on it match.
+function PersonGlyph() {
   return (
-    <svg
-      className="bubble__tail"
-      viewBox="0 0 18 16"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M8 0H18V12H14C11 12 6.5 15.6 1 16C4.6 13.6 8 9.5 8 3Z" />
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="8.2" r="3.9" />
+      <path d="M4.6 19.2c0-3.7 3.3-5.9 7.4-5.9s7.4 2.2 7.4 5.9c0 .9-.6 1.4-1.4 1.4H6c-.8 0-1.4-.5-1.4-1.4Z" />
     </svg>
   );
 }
 
-// A phone playing a real screen recording. The speech bubbles follow the clip's clock, so
-// "Two." lands just before the tap. They belong to the people around the table, not to
-// the phone: each one comes from a player sitting just out of shot.
+// A phone playing a real screen recording, with the people it's keeping score for sitting
+// around it. Each sits level with their own row in the app. They speak on the clip's clock,
+// so "Two." lands just before it's tapped in, and what they said stays beside the number.
 export function PhoneVideo({
   src,
   poster,
@@ -200,30 +195,30 @@ export function PhoneVideo({
         </PhoneMockup>
       </div>
       {cues.map((c) => {
-        const on = t >= c.from && t < c.to;
-        const changed = c.then !== undefined && t >= c.then.at;
+        const spoken = still || t >= c.at;
+        const speaking = !still && spoken && t < c.until;
+        const changed = c.then !== undefined && (still || t >= c.then.at);
         const stalling =
           c.then !== undefined && !changed && t >= c.then.at - STALL;
         const text = changed && c.then ? c.then.text : c.text;
         return (
           <span
-            key={`${c.name}-${c.from}`}
-            className={`bubble bubble--${c.side}`}
-            data-on={on ? "true" : undefined}
+            key={c.name}
+            className={`caller caller--${c.side}`}
+            data-state={speaking ? "speaking" : spoken ? "said" : "waiting"}
             style={{ top: `${c.y * 100}%`, ["--who" as string]: c.color }}
             aria-hidden="true"
           >
-            {/* the speaker, sitting just out of shot */}
-            <span className="bubble__who">{c.name[0]}</span>
+            <span className="caller__face">
+              <PersonGlyph />
+            </span>
             <span
-              className="bubble__box"
+              className="caller__bubble"
               data-stall={stalling ? "true" : undefined}
             >
-              <BubbleTail />
-              <span className="bubble__name">{c.name}</span>
               <span
                 key={text}
-                className="bubble__text"
+                className="caller__text"
                 data-swap={changed ? "true" : undefined}
               >
                 {text}

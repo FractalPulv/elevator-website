@@ -1,6 +1,6 @@
 # cut.py SRC START END OUT [cap] [marks...] : clip with idle gaps capped, prints mapped mark times
 import subprocess, sys, os, shutil, json, re
-src, a, b, out = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
+src, a, b, out = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), os.path.abspath(sys.argv[4])
 cap = float(sys.argv[5]) if len(sys.argv) > 5 else 0.8
 marks = [float(m) for m in sys.argv[6:]]
 d = out + ".frames"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)

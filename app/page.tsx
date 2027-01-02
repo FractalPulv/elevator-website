@@ -37,41 +37,40 @@ const C = {
   Sofia: "#22c55e",
   Luca: "#d946ef",
 };
-const say = (
-  name: keyof typeof C,
-  text: string,
-  from: number,
-  to: number,
-  side: Cue["side"],
-  y: number,
-): Cue => ({
-  name,
-  color: C[name],
-  text,
-  from,
-  to,
-  side,
-  y,
-});
+// One round of one game, recorded in the app (round 5, five cards each). Each player speaks
+// just before their number is tapped in. Luca goes last, so he can't say 2: that would make
+// the calls add up to the five cards in hand, and the app turns it down.
+const calls: Cue[] = [
+  { name: "Giulia", text: "Two.", at: 0.2, until: 2.4, side: "left", y: 0.247 },
+  { name: "Marco", text: "One.", at: 2.9, until: 4.9, side: "right", y: 0.355 },
+  { name: "Sofia", text: "Zero.", at: 5.3, until: 6.6, side: "left", y: 0.463 },
+  {
+    name: "Luca",
+    text: "Two.",
+    at: 7,
+    until: 11.75,
+    then: { at: 9.8, text: "One, then." },
+    side: "right",
+    y: 0.571,
+  },
+].map((c) => ({ ...c, color: C[c.name as keyof typeof C] }) as Cue);
 
-// One round of one game, recorded in the app (round 5, five cards each). The bubbles are
-// what's said at the table, timed to the recording: someone calls, the phone records it.
-// Only the calls are spoken; tricks get tapped in quietly as they're won.
 const steps: Step[] = [
   {
     title: "Predict",
-    body: "Each player says how many they'll take. Tap it in and lock it.",
+    body: "Everyone says how many they'll take, and you lock it in. The calls can't add up to the cards in hand, so the app stops the last player.",
     src: "/clips/predict.mp4",
-    label: "Giulia's call of 2 is entered and locked",
-    tilt: "right",
-    cues: [say("Giulia", "Two.", 0.2, 3.4, "left", 0.25)],
+    label:
+      "Giulia calls 2, Marco 1 and Sofia 0. Luca tries 2, the app says he can't, and he calls 1",
+    tilt: "none",
+    cues: calls,
   },
   {
     title: "Score",
     body: "Tap in each win as it happens. Get your prediction exactly right and you score. The totals update as you go.",
     src: "/clips/score.mp4",
     label: "Each player's wins are entered and the round's points appear",
-    tilt: "left",
+    tilt: "none",
     cues: [],
   },
 ];
@@ -301,8 +300,8 @@ export default function Home() {
                 >
                   <h3 className="tile__title">Your deck</h3>
                   <p className="tile__body">
-                    The 40-card Italian deck, or a poker deck with the 8, 9 and
-                    10 out (or the J, Q and K, or all 52 for a longer game).
+                    Piacentine, Sicilian or Neapolitan cards, or a poker deck
+                    with the 8, 9 and 10 out (or all 52 for a longer game).
                   </p>
                   <DeckCards />
                 </Reveal>
@@ -325,17 +324,17 @@ export default function Home() {
                   delay={0.05}
                   className="tile flex min-h-[24rem] flex-col !p-6"
                 >
-                  <h3 className="text-[1.05rem] font-semibold tracking-[-0.015em]">
+                  <h3 className="tile__title">
                     Pick up where you left off
                   </h3>
-                  <p className="mt-1.5 leading-6 text-[var(--text-2)]">
+                  <p className="tile__body">
                     Close the app mid-game. The scoreboard is waiting on the
                     home screen.
                   </p>
                   <div className="pointer-events-none absolute inset-x-8 top-[9.5rem]">
                     <PhoneMockup
                       src="/screenshots/home-dark.jpg"
-                      alt="Games screen: continue the game in round 6"
+                      alt="Games screen: continue the game in round 9"
                       width="100%"
                     />
                   </div>
@@ -346,12 +345,12 @@ export default function Home() {
                   delay={0.05}
                   className="tile flex min-h-[30rem] flex-col !p-6"
                 >
-                  <h3 className="text-[1.05rem] font-semibold tracking-[-0.015em]">
+                  <h3 className="tile__title">
                     Portrait or landscape
                   </h3>
-                  <p className="mt-1.5 leading-6 text-[var(--text-2)]">
-                    Every screen works both ways. Turn the phone for focus mode:
-                    one player at a time.
+                  <p className="tile__body">
+                    Turn the phone and every player gets a column, with numbers big
+                    enough to read from across the table.
                   </p>
                   <div className="mt-auto pt-4">
                     <RotateShot
@@ -361,7 +360,7 @@ export default function Home() {
                       }}
                       landscape={{
                         src: "/screenshots/rotate-landscape.webp",
-                        alt: "The same moment on its side: Giulia's call of 2 in focus mode",
+                        alt: "The same moment on its side: one column per player and Giulia's 2 in big numbers",
                       }}
                     />
                   </div>
@@ -369,10 +368,10 @@ export default function Home() {
 
                 {/* English and Italian — the same moment in both, big enough to read */}
                 <Reveal className="tile flex min-h-[30rem] flex-col !p-6">
-                  <h3 className="text-[1.05rem] font-semibold tracking-[-0.015em]">
+                  <h3 className="tile__title">
                     English and Italian
                   </h3>
-                  <p className="mt-1.5 leading-6 text-[var(--text-2)]">
+                  <p className="tile__body">
                     Switch the app between English and Italian in Settings.
                   </p>
                   <ToggleShot
@@ -514,7 +513,7 @@ export default function Home() {
                     <div className="hidden w-[22rem] max-w-[60%] sm:block">
                       <PhoneMockup
                         src="/screenshots/six-score.webp"
-                        alt="Scoring grid for six players"
+                        alt="Six columns, one per player, with the wins and points of round 5"
                         landscape
                         width="100%"
                       />

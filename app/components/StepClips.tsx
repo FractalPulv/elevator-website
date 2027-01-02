@@ -71,7 +71,7 @@ export function StepClips({ steps }: { steps: Step[] }) {
   }
 
   return (
-    <div className="steps mx-auto mt-16 grid max-w-3xl gap-16 md:grid-cols-2 md:gap-8">
+    <div className="steps mx-auto mt-16 grid max-w-4xl gap-16 md:grid-cols-2 md:gap-8">
       {steps.map((step, i) => {
         const on = !still && anySeen && i === current;
         return (
@@ -89,7 +89,7 @@ export function StepClips({ steps }: { steps: Step[] }) {
               label={step.label}
               cues={step.cues}
               tilt={step.tilt}
-              width="13.5rem"
+              width="min(14.5rem, 54vw)"
               playing={on}
               take={take}
               onEnded={next}
@@ -107,7 +107,7 @@ export function StepClips({ steps }: { steps: Step[] }) {
                 {step.title}
               </button>
             </h3>
-            <p className="mt-3 max-w-[18rem] leading-6 text-[var(--text-2)]">
+            <p className="mt-3 max-w-[20rem] leading-6 text-[var(--text-2)]">
               {step.body}
             </p>
           </div>
