@@ -300,8 +300,8 @@ export default function Home() {
                 >
                   <h3 className="tile__title">Your deck</h3>
                   <p className="tile__body">
-                    The 40-card Italian deck, or a poker deck with the 8, 9 and
-                    10 out (or the J, Q and K, or all 52 for a longer game).
+                    Piacentine, Sicilian or Neapolitan cards, or a poker deck
+                    with the 8, 9 and 10 out (or all 52 for a longer game).
                   </p>
                   <DeckCards />
                 </Reveal>
@@ -324,10 +324,10 @@ export default function Home() {
                   delay={0.05}
                   className="tile flex min-h-[24rem] flex-col !p-6"
                 >
-                  <h3 className="text-[1.05rem] font-semibold tracking-[-0.015em]">
+                  <h3 className="tile__title">
                     Pick up where you left off
                   </h3>
-                  <p className="mt-1.5 leading-6 text-[var(--text-2)]">
+                  <p className="tile__body">
                     Close the app mid-game. The scoreboard is waiting on the
                     home screen.
                   </p>
@@ -345,10 +345,10 @@ export default function Home() {
                   delay={0.05}
                   className="tile flex min-h-[30rem] flex-col !p-6"
                 >
-                  <h3 className="text-[1.05rem] font-semibold tracking-[-0.015em]">
+                  <h3 className="tile__title">
                     Portrait or landscape
                   </h3>
-                  <p className="mt-1.5 leading-6 text-[var(--text-2)]">
+                  <p className="tile__body">
                     Turn the phone and every player gets a column, with numbers big
                     enough to read from across the table.
                   </p>
@@ -368,10 +368,10 @@ export default function Home() {
 
                 {/* English and Italian — the same moment in both, big enough to read */}
                 <Reveal className="tile flex min-h-[30rem] flex-col !p-6">
-                  <h3 className="text-[1.05rem] font-semibold tracking-[-0.015em]">
+                  <h3 className="tile__title">
                     English and Italian
                   </h3>
-                  <p className="mt-1.5 leading-6 text-[var(--text-2)]">
+                  <p className="tile__body">
                     Switch the app between English and Italian in Settings.
                   </p>
                   <ToggleShot
